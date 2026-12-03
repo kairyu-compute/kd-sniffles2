@@ -3,9 +3,9 @@ from typing import Tuple
 from unittest import TestCase
 from unittest.mock import MagicMock
 
-from sniffles.cluster import Cluster, resplit_bnd
-from sniffles.leadprov import Lead
-from sniffles.sv import SVCall, SVCallBNDInfo, resolve_bnd
+from lagottosv.cluster import Cluster, resplit_bnd
+from lagottosv.leadprov import Lead
+from lagottosv.sv import SVCall, SVCallBNDInfo, resolve_bnd
 
 
 @dataclass

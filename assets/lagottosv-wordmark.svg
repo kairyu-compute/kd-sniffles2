@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 128" width="560" height="128" role="img" aria-labelledby="lagottosv-wordmark-title lagottosv-wordmark-desc">
+  <title id="lagottosv-wordmark-title">LagottoSV Wordmark</title>
+  <desc id="lagottosv-wordmark-desc">Horizontal lockup combining the geometric LagottoSV mark with the LagottoSV wordmark and tagline.</desc>
+  <g transform="translate(8, 0)">
+    <path fill="#202020" d="M 18 36 L 34 18 L 58 22 L 68 38 L 84 58 L 74 76 L 54 68 L 46 62 L 52 38 L 32 32 Z"/>
+    <path fill="#A57B54" d="M 30 38 L 46 43 L 38 68 L 18 60 Z"/>
+    <rect x="16" y="94" width="40" height="10" rx="1" fill="#202020"/>
+    <polygon points="74,88 85,99 74,110 63,99" fill="#A57B54"/>
+    <rect x="92" y="94" width="20" height="10" rx="1" fill="#747474"/>
+  </g>
+  <text x="150" y="74" font-family="'Inter', 'Helvetica Neue', 'SF Pro Display', Arial, sans-serif" font-size="60" font-weight="700" letter-spacing="-1.2">
+    <tspan fill="#202020">Lagotto</tspan><tspan fill="#A57B54">SV</tspan>
+  </text>
+  <text x="152" y="104" font-family="'Inter', 'Helvetica Neue', 'SF Pro Text', Arial, sans-serif" font-size="16" font-weight="500" letter-spacing="0.3" fill="#747474">Sniff out variation. Carry less.</text>
+</svg>

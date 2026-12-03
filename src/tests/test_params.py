@@ -1,13 +1,13 @@
 from unittest import TestCase
 
-from sniffles.region import Region
+from lagottosv.region import Region
 from tests.common import get_config
 
 
 class TestParams(TestCase):
 
     def test_contig_processing(self):
-        from sniffles.util import should_process_contig
+        from lagottosv.util import should_process_contig
 
         cfg = get_config()
 

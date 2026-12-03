@@ -1,0 +1,5 @@
+   ____
+  /    \__        LagottoSV 0.2.0rc1
+ /  /\    \__     Sniff out variation. Carry less.
+ \  \/   \___\    Derived from Sniffles2 v2.8.1 (684c7cb)
+ ========= <> ==  macOS Apple Silicon (arm64) | Truffle Engine

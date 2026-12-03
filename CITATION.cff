@@ -1,0 +1,92 @@
+cff-version: 1.2.0
+title: "LagottoSV"
+message: "If you use LagottoSV in scientific work, cite LagottoSV and the upstream Sniffles2 publications listed in references."
+type: software
+version: "0.2.0rc1"
+date-released: "2026-11-28"
+license: MIT
+abstract: "LagottoSV is a performance-engineered macOS Apple Silicon (arm64) derivative of Sniffles2 v2.8.1 (commit 684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3). It replaces Cython and external HTSlib coupling with a portable cp311-abi3 Rust data plane, ARM64 NEON intrinsics, compact lead arenas, and zero-fork thread-pool scheduling while preserving exact Sniffles2 v2.8.1 VCF and SNF S2_rc4 wire compatibility."
+keywords:
+  - structural variants
+  - long-read sequencing
+  - bioinformatics
+  - apple-silicon
+  - arm64
+  - neon
+  - sniffles2-derivative
+authors:
+  - name: "LagottoSV Contributors"
+references:
+  - type: article
+    title: "Detection of mosaic and population-level structural variants with Sniffles2"
+    authors:
+      - family-names: "Smolka"
+        given-names: "Moritz"
+      - family-names: "Paulin"
+        given-names: "Luis F."
+      - family-names: "Grochowski"
+        given-names: "Christopher M."
+      - family-names: "Horner"
+        given-names: "Daniel W."
+      - family-names: "Mahmoud"
+        given-names: "Medhat"
+      - family-names: "Behera"
+        given-names: "Shalabh"
+      - family-names: "Kalef-Ezra"
+        given-names: "Ester"
+      - family-names: "Gandhi"
+        given-names: "Mira"
+      - family-names: "Hong"
+        given-names: "Kelly"
+      - family-names: "Pehlivan"
+        given-names: "Davut"
+      - family-names: "Scholz"
+        given-names: "Sonja W."
+      - family-names: "Carvalho"
+        given-names: "Claudia M. B."
+      - family-names: "Proukakis"
+        given-names: "Christos"
+      - family-names: "Sedlazeck"
+        given-names: "Fritz J."
+    journal: "Nature Biotechnology"
+    volume: 42
+    start: 1571
+    end: 1580
+    year: 2024
+    doi: "10.1038/s41587-023-02024-y"
+  - type: article
+    title: "Accurate detection of complex structural variations using single-molecule sequencing"
+    authors:
+      - family-names: "Sedlazeck"
+        given-names: "Fritz J."
+      - family-names: "Rescheneder"
+        given-names: "Philipp"
+      - family-names: "Smolka"
+        given-names: "Moritz"
+      - family-names: "Fang"
+        given-names: "Han"
+      - family-names: "Nattestad"
+        given-names: "Maria"
+      - family-names: "von Haeseler"
+        given-names: "Arndt"
+      - family-names: "Schatz"
+        given-names: "Michael C."
+    journal: "Nature Methods"
+    volume: 15
+    start: 461
+    end: 468
+    year: 2018
+    doi: "10.1038/s41592-018-0001-7"
+  - type: software
+    title: "Sniffles2"
+    version: "2.8.1"
+    commit: "684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3"
+    license: MIT
+    repository-code: "https://github.com/fritzsedlazeck/Sniffles"
+    authors:
+      - family-names: "Smolka"
+        given-names: "Moritz"
+      - family-names: "Romanek"
+        given-names: "Hermann"
+      - family-names: "Sedlazeck"
+        given-names: "Fritz J."

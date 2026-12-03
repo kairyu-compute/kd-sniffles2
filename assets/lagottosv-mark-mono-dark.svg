@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-labelledby="lagottosv-mono-dark-title lagottosv-mono-dark-desc">
+  <title id="lagottosv-mono-dark-title">LagottoSV Monochrome Dark Mark</title>
+  <desc id="lagottosv-mono-dark-desc">Single-color ink charcoal geometric LagottoSV emblem for light backgrounds.</desc>
+  <g fill="#202020">
+    <path d="M 18 36 L 34 18 L 58 22 L 68 38 L 84 58 L 74 76 L 54 68 L 46 62 L 52 38 L 32 32 Z"/>
+    <path d="M 30 38 L 46 43 L 38 68 L 18 60 Z"/>
+    <rect x="16" y="94" width="40" height="10" rx="1"/>
+    <polygon points="74,88 85,99 74,110 63,99"/>
+    <rect x="92" y="94" width="20" height="10" rx="1"/>
+  </g>
+</svg>

@@ -12,8 +12,8 @@ from typing import Tuple
 from unittest import TestCase
 from unittest.mock import Mock
 
-from sniffles.sv import SVCall
-from sniffles.vcf import VCF
+from lagottosv.sv import SVCall
+from lagottosv.vcf import VCF
 
 
 class TestVCFFormat(TestCase):

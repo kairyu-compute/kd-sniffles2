@@ -5,7 +5,7 @@ from tests.common import get_svcall
 
 class TestGaps(unittest.TestCase):
     def test_Gaps(self):
-        from sniffles.util import UnresolvedReferenceRegions
+        from lagottosv.util import UnresolvedReferenceRegions
 
         unresolved = UnresolvedReferenceRegions('chr1', [(0, 10_000), (20_000, 30_000)])
 
@@ -46,7 +46,7 @@ class TestGaps(unittest.TestCase):
             self.assertAlmostEqual(40.0, unresolved.get_N_percentage(c), delta=0.001)
 
     def test_NoGapRegions(self):
-        from sniffles.util import UnresolvedReferenceRegions
+        from lagottosv.util import UnresolvedReferenceRegions
 
         unresolved = UnresolvedReferenceRegions('chr1', [])
 

@@ -1,8 +1,8 @@
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from sniffles.config import SnifflesConfig
-    from sniffles.sv import SVCall
+    from lagottosv.config import SnifflesConfig
+    from lagottosv.sv import SVCall
 
 
 def get_config(*args, **kwargs) -> 'SnifflesConfig':
@@ -12,7 +12,7 @@ def get_config(*args, **kwargs) -> 'SnifflesConfig':
     if '--vcf' not in args:
         args = list(args) + ['--vcf', 'out.vcf']
 
-    from sniffles.config import SnifflesConfig
+    from lagottosv.config import SnifflesConfig
     return SnifflesConfig(*args, **kwargs)
 
 
@@ -39,5 +39,5 @@ def get_svcall(**kwargs) -> 'SVCall':
     }
     args.update(kwargs)
 
-    from sniffles.sv import SVCall
+    from lagottosv.sv import SVCall
     return SVCall(**args)

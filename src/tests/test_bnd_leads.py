@@ -8,8 +8,8 @@ from unittest import TestCase
 
 import pysam
 
-from sniffles.config import SnifflesConfig
-from sniffles.leadprov import Lead
+from lagottosv.config import SnifflesConfig
+from lagottosv.leadprov import Lead
 
 
 class BNDLeadTestCase(TestCase):

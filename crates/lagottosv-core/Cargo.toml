@@ -1,0 +1,24 @@
+[package]
+name = "lagottosv-core"
+version = "0.2.0-rc.1"
+edition = "2021"
+license = "MIT"
+description = "Rust data plane and ARM64 NEON kernels for LagottoSV"
+publish = false
+
+[lib]
+name = "_rust_core"
+crate-type = ["cdylib"]
+
+[features]
+default = []
+disable-neon = []
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["extension-module", "abi3-py311"] }
+rayon = "1.12"
+libdeflater = "1.26"
+noodles-bam = "0.99"
+noodles-csi = "0.63"
+noodles-core = "0.21"
+memchr = "2.7"

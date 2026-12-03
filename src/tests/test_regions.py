@@ -3,8 +3,8 @@ import unittest
 from typing import Tuple
 from unittest.mock import patch, mock_open
 
-from sniffles.config import SnifflesConfig
-from sniffles.region import Region
+from lagottosv.config import SnifflesConfig
+from lagottosv.region import Region
 
 
 class TestRegions(unittest.TestCase):

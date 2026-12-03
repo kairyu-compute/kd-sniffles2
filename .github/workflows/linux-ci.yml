@@ -1,0 +1,86 @@
+name: Linux ARM64 and x86-64 Wheel Build and Parity CI
+
+on:
+  push:
+    branches: ["main", "release/*"]
+  pull_request:
+    branches: ["main"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linux-abi3-matrix:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-24.04-arm
+            arch_label: linux-arm64
+          - os: ubuntu-24.04
+            arch_label: linux-x86_64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Setup Rust toolchain
+        uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc
+        with:
+          toolchain: stable
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Run Rust crate cargo check and tests
+        run: cargo test --locked --manifest-path crates/lagottosv-core/Cargo.toml
+
+      - name: Build cp311-abi3 release wheel with maturin
+        run: |
+          uv python install 3.12
+          uv venv --python 3.12 /tmp/venv-build
+          uv pip install --python /tmp/venv-build/bin/python "maturin>=1.7,<2.0"
+          /tmp/venv-build/bin/maturin build --release --locked --interpreter /tmp/venv-build/bin/python --out dist
+          ls -lh dist/
+
+      - name: Verify single cp311-abi3 wheel across Python 3.11, 3.12, and 3.13 with stock PyPI pysam
+        run: |
+          WHEEL_PATH=$(ls -1 dist/lagottosv-*.whl | head -n 1)
+          for pyver in 3.11 3.12 3.13; do
+            echo "=== Testing Python ${pyver} ==="
+            uv python install "${pyver}"
+            VENV="/tmp/venv-py${pyver}"
+            uv venv --python "${pyver}" "${VENV}"
+            uv pip install --python "${VENV}/bin/python" "${WHEEL_PATH}" pytest
+            "${VENV}/bin/lagottosv" --version
+            "${VENV}/bin/python" - <<'PY'
+          import os, platform, subprocess, sys
+          import lagottosv._native as nat
+          info = nat.backend_info()
+          print("Backend:", info)
+          is_arm64 = platform.machine().lower() in ("arm64", "aarch64")
+          assert info["abi"] == "cp311-abi3"
+          assert info["htslib_linked"] is False
+          assert info["neon"] is is_arm64
+          so_path = nat._rust_core.__file__
+          ld = subprocess.run(["ldd", so_path], capture_output=True, text=True, check=True)
+          assert "libhts" not in ld.stdout, ld.stdout
+          print("LD_CHECK_OK", sys.version.split()[0], so_path)
+          PY
+          done
+
+      - name: Run unit and migration pytest suites on Python 3.12
+        run: |
+          VENV="/tmp/venv-py3.12"
+          PYTHONPATH=src "${VENV}/bin/pytest" -q src/tests/test_params.py src/tests/test_regions.py src/tests/test_vcf.py
+          "${VENV}/bin/pytest" -q tests/migration/test_lagottosv_identity_and_compat.py
+
+      - name: Run differential VCF and 2x2 SNF parity against pinned Sniffles2 v2.8.1
+        run: |
+          VENV_UP="/tmp/venv-upstream"
+          uv venv --python 3.12 "${VENV_UP}"
+          uv pip install --python "${VENV_UP}/bin/python" "git+https://github.com/fritzsedlazeck/Sniffles.git@684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3"
+          /tmp/venv-py3.12/bin/python tests/ci_linux_parity.py \
+            --upstream-bin "${VENV_UP}/bin/sniffles" \
+            --lagotto-bin "/tmp/venv-py3.12/bin/lagottosv"
