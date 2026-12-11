@@ -84,3 +84,11 @@ jobs:
           /tmp/venv-py3.12/bin/python tests/ci_linux_parity.py \
             --upstream-bin "${VENV_UP}/bin/sniffles" \
             --lagotto-bin "/tmp/venv-py3.12/bin/lagottosv"
+
+      - name: Retain tested Sniffles2 wheels for release downloads
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sniffles2-2.8.1-${{ matrix.arch_label }}
+          path: dist/*.whl
+          if-no-files-found: error
+          retention-days: 30

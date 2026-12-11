@@ -1,0 +1,380 @@
+{
+  "upstream": {
+    "name": "Sniffles2",
+    "version": "2.8.1",
+    "commit": "684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3"
+  },
+  "build": "0.2.0rc1",
+  "data": "public GIAB HG002 Sequel II 15kb+20kb pbmm2 GRCh38 haplotagged PacBio HiFi BAM slices",
+  "parity_method": {
+    "scope": "Compare every VCF record column in order after normalizing the variant ID prefix; exclude headers.",
+    "trials": "First measured trial per configuration per region.",
+    "result": "All 337 chr21 and 70 chr1 records matched for default and --memory-budget 2G."
+  },
+  "measurements": [
+    {
+      "platform": "macos-arm64",
+      "region": "GRCh38 chr21:30M-46.7M",
+      "bam": "hg002_chr21_30m_46m.bam",
+      "reference": "grch38_chr21.fa",
+      "alignments": 63711,
+      "measured_trials": 2,
+      "warmups": 0,
+      "memory_metric": "peak process-tree physical footprint in MiB (ri_phys_footprint)",
+      "monitor_interval_ms": 10,
+      "upstream": {
+        "trials": 2,
+        "median_wall_s": 4.9624,
+        "median_user_s": 4.8739,
+        "median_sys_s": 0.4572,
+        "median_peak_phys_mib": 3215.53,
+        "median_max_phys_mib": 3351.99,
+        "median_peak_rss_mib": 3247.1,
+        "peak_live_pids": 5,
+        "raw": [
+          {
+            "wall_s": 4.979,
+            "user_s": 4.8312,
+            "sys_s": 0.4572,
+            "peak_phys_mib": 3160.77,
+            "max_phys_mib": 3255.83,
+            "peak_rss_mib": 3192.28,
+            "peak_live_pids": 5
+          },
+          {
+            "wall_s": 4.9457,
+            "user_s": 4.9167,
+            "sys_s": 0.4571,
+            "peak_phys_mib": 3270.3,
+            "max_phys_mib": 3448.15,
+            "peak_rss_mib": 3301.91,
+            "peak_live_pids": 5
+          }
+        ]
+      },
+      "this_build": {
+        "trials": 2,
+        "median_wall_s": 2.0972,
+        "median_user_s": 1.937,
+        "median_sys_s": 0.1293,
+        "median_peak_phys_mib": 55.54,
+        "median_max_phys_mib": 55.66,
+        "median_peak_rss_mib": 69.42,
+        "peak_live_pids": 1,
+        "raw": [
+          {
+            "wall_s": 2.1809,
+            "user_s": 1.9867,
+            "sys_s": 0.139,
+            "peak_phys_mib": 55.77,
+            "max_phys_mib": 55.77,
+            "peak_rss_mib": 69.62,
+            "peak_live_pids": 1
+          },
+          {
+            "wall_s": 2.0134,
+            "user_s": 1.8874,
+            "sys_s": 0.1196,
+            "peak_phys_mib": 55.31,
+            "max_phys_mib": 55.55,
+            "peak_rss_mib": 69.22,
+            "peak_live_pids": 1
+          }
+        ]
+      },
+      "variant_count": 337,
+      "record_differences": 0
+    },
+    {
+      "platform": "macos-arm64",
+      "region": "GRCh38 chr1:10M-20M",
+      "bam": "hg002_chr1_10m_20m.bam",
+      "reference": "grch38_chr1.fa",
+      "alignments": 38188,
+      "measured_trials": 2,
+      "warmups": 0,
+      "memory_metric": "peak process-tree physical footprint in MiB (ri_phys_footprint)",
+      "monitor_interval_ms": 10,
+      "upstream": {
+        "trials": 2,
+        "median_wall_s": 3.6475,
+        "median_user_s": 4.4394,
+        "median_sys_s": 0.4525,
+        "median_peak_phys_mib": 3010.47,
+        "median_max_phys_mib": 3743.41,
+        "median_peak_rss_mib": 3040.76,
+        "peak_live_pids": 5,
+        "raw": [
+          {
+            "wall_s": 3.636,
+            "user_s": 4.4284,
+            "sys_s": 0.459,
+            "peak_phys_mib": 3010.41,
+            "max_phys_mib": 3743.35,
+            "peak_rss_mib": 3040.72,
+            "peak_live_pids": 5
+          },
+          {
+            "wall_s": 3.6591,
+            "user_s": 4.4505,
+            "sys_s": 0.4459,
+            "peak_phys_mib": 3010.52,
+            "max_phys_mib": 3743.47,
+            "peak_rss_mib": 3040.81,
+            "peak_live_pids": 5
+          }
+        ]
+      },
+      "this_build": {
+        "trials": 2,
+        "median_wall_s": 1.4594,
+        "median_user_s": 1.3469,
+        "median_sys_s": 0.1063,
+        "median_peak_phys_mib": 48.84,
+        "median_max_phys_mib": 48.95,
+        "median_peak_rss_mib": 62.73,
+        "peak_live_pids": 1,
+        "raw": [
+          {
+            "wall_s": 1.4464,
+            "user_s": 1.3307,
+            "sys_s": 0.103,
+            "peak_phys_mib": 48.64,
+            "max_phys_mib": 48.86,
+            "peak_rss_mib": 62.56,
+            "peak_live_pids": 1
+          },
+          {
+            "wall_s": 1.4725,
+            "user_s": 1.3631,
+            "sys_s": 0.1096,
+            "peak_phys_mib": 49.03,
+            "max_phys_mib": 49.03,
+            "peak_rss_mib": 62.91,
+            "peak_live_pids": 1
+          }
+        ]
+      },
+      "variant_count": 70,
+      "record_differences": 0
+    },
+    {
+      "platform": "linux-x86_64",
+      "region": "GRCh38 chr21:30M-46.7M",
+      "bam": "hg002_chr21_30m_46m.bam",
+      "reference": "grch38_chr21.fa",
+      "alignments": 63711,
+      "measured_trials": 3,
+      "warmups": 1,
+      "memory_metric": "peak process-tree PSS in MiB; shared pages apportioned via smaps_rollup",
+      "monitor_interval_ms": 5,
+      "upstream": {
+        "trials": 3,
+        "memory_metric_domain": "linux_proc_pss_rss",
+        "median_wall_s": 9.7417,
+        "median_user_s": 11.0242,
+        "median_sys_s": 0.388,
+        "median_peak_pss_mib": 257.0,
+        "median_peak_pss_anon_mib": 234.56,
+        "median_peak_rss_mib": 293.43,
+        "median_ru_maxrss_mib": 258.05,
+        "peak_live_pids": 5,
+        "raw": [
+          {
+            "wall_s": 9.7244,
+            "user_s": 10.8781,
+            "sys_s": 0.3698,
+            "peak_pss_mib": 256.85,
+            "peak_pss_anon_mib": 234.56,
+            "peak_rss_mib": 292.84,
+            "ru_maxrss_mib": 258.15,
+            "peak_live_pids": 5,
+            "samples": 709
+          },
+          {
+            "wall_s": 9.858,
+            "user_s": 11.0685,
+            "sys_s": 0.388,
+            "peak_pss_mib": 282.09,
+            "peak_pss_anon_mib": 259.49,
+            "peak_rss_mib": 307.31,
+            "ru_maxrss_mib": 257.93,
+            "peak_live_pids": 5,
+            "samples": 722
+          },
+          {
+            "wall_s": 9.7417,
+            "user_s": 11.0242,
+            "sys_s": 0.3905,
+            "peak_pss_mib": 257.0,
+            "peak_pss_anon_mib": 234.42,
+            "peak_rss_mib": 293.43,
+            "ru_maxrss_mib": 258.05,
+            "peak_live_pids": 5,
+            "samples": 756
+          }
+        ]
+      },
+      "this_build": {
+        "trials": 3,
+        "memory_metric_domain": "linux_proc_pss_rss",
+        "median_wall_s": 3.0624,
+        "median_user_s": 3.425,
+        "median_sys_s": 0.15,
+        "median_peak_pss_mib": 68.84,
+        "median_peak_pss_anon_mib": 48.07,
+        "median_peak_rss_mib": 75.8,
+        "median_ru_maxrss_mib": 75.62,
+        "peak_live_pids": 1,
+        "raw": [
+          {
+            "wall_s": 3.0624,
+            "user_s": 3.4069,
+            "sys_s": 0.173,
+            "peak_pss_mib": 68.94,
+            "peak_pss_anon_mib": 48.07,
+            "peak_rss_mib": 75.86,
+            "ru_maxrss_mib": 75.77,
+            "peak_live_pids": 1,
+            "samples": 245
+          },
+          {
+            "wall_s": 3.0583,
+            "user_s": 3.4563,
+            "sys_s": 0.123,
+            "peak_pss_mib": 68.84,
+            "peak_pss_anon_mib": 48.09,
+            "peak_rss_mib": 75.78,
+            "ru_maxrss_mib": 75.62,
+            "peak_live_pids": 1,
+            "samples": 254
+          },
+          {
+            "wall_s": 3.0636,
+            "user_s": 3.425,
+            "sys_s": 0.15,
+            "peak_pss_mib": 68.83,
+            "peak_pss_anon_mib": 48.07,
+            "peak_rss_mib": 75.8,
+            "ru_maxrss_mib": 75.34,
+            "peak_live_pids": 1,
+            "samples": 245
+          }
+        ]
+      },
+      "variant_count": 337,
+      "record_differences": 0
+    },
+    {
+      "platform": "linux-x86_64",
+      "region": "GRCh38 chr1:10M-20M",
+      "bam": "hg002_chr1_10m_20m.bam",
+      "reference": "grch38_chr1.fa",
+      "alignments": 38188,
+      "measured_trials": 3,
+      "warmups": 1,
+      "memory_metric": "peak process-tree PSS in MiB; shared pages apportioned via smaps_rollup",
+      "monitor_interval_ms": 5,
+      "upstream": {
+        "trials": 3,
+        "memory_metric_domain": "linux_proc_pss_rss",
+        "median_wall_s": 8.4817,
+        "median_user_s": 10.164,
+        "median_sys_s": 0.8436,
+        "median_peak_pss_mib": 860.57,
+        "median_peak_pss_anon_mib": 838.14,
+        "median_peak_rss_mib": 883.98,
+        "median_ru_maxrss_mib": 838.64,
+        "peak_live_pids": 5,
+        "raw": [
+          {
+            "wall_s": 8.4871,
+            "user_s": 10.164,
+            "sys_s": 0.8515,
+            "peak_pss_mib": 862.69,
+            "peak_pss_anon_mib": 840.16,
+            "peak_rss_mib": 886.47,
+            "ru_maxrss_mib": 838.81,
+            "peak_live_pids": 5,
+            "samples": 580
+          },
+          {
+            "wall_s": 8.383,
+            "user_s": 10.0461,
+            "sys_s": 0.8436,
+            "peak_pss_mib": 848.48,
+            "peak_pss_anon_mib": 826.16,
+            "peak_rss_mib": 880.04,
+            "ru_maxrss_mib": 838.64,
+            "peak_live_pids": 5,
+            "samples": 572
+          },
+          {
+            "wall_s": 8.4817,
+            "user_s": 10.3001,
+            "sys_s": 0.8384,
+            "peak_pss_mib": 860.57,
+            "peak_pss_anon_mib": 838.14,
+            "peak_rss_mib": 883.98,
+            "ru_maxrss_mib": 838.21,
+            "peak_live_pids": 5,
+            "samples": 584
+          }
+        ]
+      },
+      "this_build": {
+        "trials": 3,
+        "memory_metric_domain": "linux_proc_pss_rss",
+        "median_wall_s": 2.1938,
+        "median_user_s": 2.5833,
+        "median_sys_s": 0.1397,
+        "median_peak_pss_mib": 62.99,
+        "median_peak_pss_anon_mib": 42.27,
+        "median_peak_rss_mib": 69.94,
+        "median_ru_maxrss_mib": 69.91,
+        "peak_live_pids": 1,
+        "raw": [
+          {
+            "wall_s": 2.1938,
+            "user_s": 2.5668,
+            "sys_s": 0.1493,
+            "peak_pss_mib": 62.98,
+            "peak_pss_anon_mib": 42.23,
+            "peak_rss_mib": 69.94,
+            "ru_maxrss_mib": 69.7,
+            "peak_live_pids": 1,
+            "samples": 176
+          },
+          {
+            "wall_s": 2.1959,
+            "user_s": 2.5981,
+            "sys_s": 0.1356,
+            "peak_pss_mib": 63.08,
+            "peak_pss_anon_mib": 42.27,
+            "peak_rss_mib": 70.04,
+            "ru_maxrss_mib": 69.95,
+            "peak_live_pids": 1,
+            "samples": 175
+          },
+          {
+            "wall_s": 2.1793,
+            "user_s": 2.5833,
+            "sys_s": 0.1397,
+            "peak_pss_mib": 62.99,
+            "peak_pss_anon_mib": 42.28,
+            "peak_rss_mib": 69.92,
+            "ru_maxrss_mib": 69.91,
+            "peak_live_pids": 1,
+            "samples": 175
+          }
+        ]
+      },
+      "variant_count": 70,
+      "record_differences": 0
+    }
+  ],
+  "source_sha256": {
+    "macos-arm64": "f3653dc4c85ca892b71e50afb6692371233186b05e6a022175469bc852310769",
+    "linux-x86_64": "593de3c409d70f1123b241f6c0e4a057809f32182f694c1f9c6843a5cb1aba52"
+  }
+}
