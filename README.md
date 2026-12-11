@@ -1,104 +1,93 @@
-![LagottoSV](assets/lagottosv-wordmark.svg)
+# kd-sniffles2
 
-# LagottoSV 0.2.0rc1 accelerates Sniffles2 v2.8.1 on Apple Silicon with a portable Rust data plane and exact VCF/SNF compatibility
+kd-sniffles2 finds structural variants, such as large insertions and deletions, in long-read DNA alignments. It is an independent derivative of Sniffles2 2.8.1.
 
-**Sniff out variation. Carry less.**
+## Download
 
-LagottoSV is a performance-engineered derivative of Sniffles2 that replaces dense Python alignment loops and HTSlib Cython bindings with a portable `cp311-abi3` Rust data plane, compact arena storage, sparse genomic coverage, and zero-`fork()` multithreaded BAM scheduling while preserving the upstream structural variant calling model.
+Download **kd-sniffles2 0.2.0rc1**, based on upstream **Sniffles2 2.8.1**. Each archive contains a Python wheel and its license notices. Python 3.11 or later is required.
 
-LagottoSV (`0.2.0rc1`) derives from upstream [Sniffles2 `v2.8.1`](https://github.com/fritzsedlazeck/Sniffles) (commit `684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3`, MIT License, authored by Moritz Smolka, Hermann Romanek, and Fritz J. Sedlazeck). It is an independent community-maintained derivative and is not endorsed by, affiliated with, or officially supported by the Sniffles2 authors or their institutions. See [PROVENANCE.md](PROVENANCE.md), [PROJECT_IDENTITY.md](PROJECT_IDENTITY.md), and [AUTHORS.md](AUTHORS.md).
+- **macOS arm64:** [Download for Apple Silicon](https://github.com/kairyu-compute/kd-sniffles2/releases/download/v0.2.0rc1/kd-sniffles2-0.2.0rc1-macos-arm64.tar.gz)
+- **Linux x86-64:** [Download for Intel and AMD](https://github.com/kairyu-compute/kd-sniffles2/releases/download/v0.2.0rc1/kd-sniffles2-0.2.0rc1-linux-x86_64.tar.gz)
+- **Linux arm64:** [Download for ARM64](https://github.com/kairyu-compute/kd-sniffles2/releases/download/v0.2.0rc1/kd-sniffles2-0.2.0rc1-linux-arm64.tar.gz)
 
-## Supported platforms and release status: portable cp311-abi3 macOS Apple Silicon wheel
+See the [release page](https://github.com/kairyu-compute/kd-sniffles2/releases/tag/v0.2.0rc1) for checksums and the checks performed on each platform. This build is a prerelease.
 
-- **Release version:** `0.2.0rc1` (tag `v0.2.0rc1` on branch `release/lagottosv-0.2.0rc1`).
-- **Prebuilt binary wheel (`lagottosv-0.2.0rc1-cp311-abi3-macosx_11_0_arm64.whl`):** Requires CPython `>=3.11` (`cp311-abi3`), macOS `11.0+` (`arm64`), and any stock PyPI `pysam>=0.22.0` (zero Homebrew `htslib` compilation required). Compiled with `-C target-cpu=apple-m1` (portable Apple Silicon ISA baseline across M1 through M5); empirically verified only on Apple M5 Pro running macOS `27.2` and CPython `3.14.7`.
-- **Source distribution (`lagottosv-0.2.0rc1.tar.gz`):** Targets macOS Apple Silicon (`arm64`) with Python `>=3.11`, Rust (`cargo`), `maturin`, and Apple Clang.
-- **Untested platforms:** Apple M1 through M4 hardware, macOS 11 to 15, Python 3.11 to 3.13, Linux, and x86-64 are not built or tested in `0.2.0rc1`.
-- **Distribution status:** Local release-candidate artifacts only (`dist/lagottosv-0.2.0rc1.tar.gz` and `dist/lagottosv-0.2.0rc1-cp311-abi3-macosx_11_0_arm64.whl`). No public upload to PyPI or Bioconda has been performed. Post-build qualification digests and reports (`RELEASE_QUALIFICATION.md` and `SNF_COMPATIBILITY_REPORT.md`) are published alongside the frozen archives per [QUALIFICATION_POLICY.md](QUALIFICATION_POLICY.md).
+## Quick install
 
-## Install LagottoSV directly with stock PyPI pysam
+Run this in a terminal on one of the three platforms above. It selects the matching archive and installs the wheel in a new Python environment.
 
-Because `lagottosv._rust_core` (internal codename Truffle Engine) handles indexed BAM decompression, CIGAR/SA lead extraction, sparse coverage, cluster merge, and NEON consensus entirely in Rust with statically linked `libdeflate`, it links strictly macOS system libraries (`/usr/lib/libiconv.2.dylib` and `/usr/lib/libSystem.B.dylib`). No Homebrew `htslib` build or source-compiled `pysam` is needed:
-
-```zsh
-# 1. Create an isolated Python >=3.11 arm64 virtual environment
-python3 -m venv .venv-lagotto
-source .venv-lagotto/bin/activate
-
-# 2. Install the prebuilt cp311-abi3 wheel and standard PyPI dependencies
-pip install dist/lagottosv-0.2.0rc1-cp311-abi3-macosx_11_0_arm64.whl
-
-# 3. Verify version, upstream lineage, and active Rust cp311-abi3 NEON backend
+```sh
+case "$(uname -s):$(uname -m)" in
+  Darwin:arm64) platform=macos-arm64 ;;
+  Linux:x86_64) platform=linux-x86_64 ;;
+  Linux:aarch64|Linux:arm64) platform=linux-arm64 ;;
+  *) echo "No prebuilt wheel for this platform" >&2; exit 1 ;;
+esac
+archive="kd-sniffles2-0.2.0rc1-${platform}.tar.gz"
+curl --fail --location --output "$archive" \
+  "https://github.com/kairyu-compute/kd-sniffles2/releases/download/v0.2.0rc1/$archive"
+tar -xzf "$archive"
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install "./kd-sniffles2-0.2.0rc1-${platform}/"*.whl
 lagottosv --version
 ```
 
-Expected `--version` output on macOS Apple Silicon:
+The executable remains `lagottosv` so existing pipelines keep working. The wheel also keeps its existing Python package name. Runtime dependencies come from PyPI; installation requires internet access.
 
-```text
-LagottoSV 0.2.0rc1
-Derived from Sniffles2 v2.8.1
-Upstream commit: 684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3
-Native backend: Truffle Engine (Rust cp311-abi3, arm64 NEON, cpu=apple-m1)
+## Quick run
+
+Show the available options:
+
+```sh
+lagottosv --help
 ```
 
-LagottoSV installs only the `lagottosv` console script and `lagottosv` Python package (zero `sniffles` or `sniffles_native` files), allowing side-by-side coexistence and clean uninstall alongside upstream `sniffles==2.8.1`. Set `LAGOTTOSV_FORCE_PYTHON=1` at runtime to bypass `lagottosv._rust_core`. See [PACKAGING.md](PACKAGING.md) and [BUILD.md](BUILD.md).
+To call variants, provide a coordinate-sorted BAM file with a matching `.bai` or `.csi` index:
 
-## Run single-sample BAM, CRAM, SNF, and multi-sample structural variant calling
-
-LagottoSV preserves all upstream Sniffles2 `v2.8.1` CLI flags (plus `--memory-budget` and opt-in `--bridge-decoy-splits`, which is off by default):
-
-```zsh
-# Single-sample BAM calling (zero-fork Rust data plane)
-lagottosv -i sample.sorted.bam -v sample.vcf -t 8
-
-# Single-sample BAM with reference FASTA, read names, and SNF candidate archive
-lagottosv -i sample.sorted.bam -v sample.vcf --snf sample.snf --reference ref.fa --output-rnames -t 8
-
-# CRAM calling (requires matching reference FASTA)
-lagottosv -i sample.cram -v sample.vcf --snf sample.snf --reference ref.fa -t 8
-
-# Multi-sample calling combining Sniffles2 v2.8.1 and/or LagottoSV .snf files
-lagottosv -i sample1.snf sample2.snf -v cohort.vcf --reference ref.fa -t 8
-
-# Force pure-Python fallback at runtime
-LAGOTTOSV_FORCE_PYTHON=1 lagottosv -i sample.sorted.bam -v sample.vcf -t 4
+```sh
+lagottosv --input sample.sorted.bam --vcf sample.vcf --threads 4
 ```
 
-## Bound peak physical memory with --memory-budget while keeping high throughput
+To also write candidates for later multi-sample calling:
 
-Pass `--memory-budget <SIZE>` (accepting IEC/SI suffixes such as `1G`, `2G`, `1500M`, or `2GiB`) to cap total memory without altering variant calls. LagottoSV estimates memory from BAM/CRAM header lengths and index counts, caps concurrent workers to fit the budget, and redistributes freed CPU threads into intra-contig parallel BGZF decompression threads inside Rust:
-
-```zsh
-# Whole-mouse-genome calling capped under 2 GiB physical memory
-lagottosv -i wgs.sorted.bam -v wgs.vcf --snf wgs.snf --reference ref.fa -t 15 --memory-budget 2G
+```sh
+lagottosv --input sample.sorted.bam --vcf sample.vcf \
+  --snf sample.snf --reference reference.fa --threads 4
 ```
 
-## Architecture replaces Cython/HTSlib bindings and forked workers with a single Rust data plane
+## Compared with upstream
 
-LagottoSV `0.2.0rc1` combines six engineering layers on top of Sniffles2 `v2.8.1`:
+These measurements used public GIAB HG002 PacBio HiFi BAM regions with `--phase --threads 4` on an Apple M5 Pro with 48 GiB of memory. Values are medians of two measured runs. Peak memory is the physical footprint of the process tree.
 
-1. **Zero-`libhts` indexed BAM reader and parallel `libdeflate` (`crates/lagottosv-core/src/bam_reader.rs`):** Reads `.bam` + `.bai`/`.csi` directly via `noodles-bam`, `noodles-csi`, and statically linked `libdeflate` (`1.26.1`) with `4 MiB` buffered I/O, chunk coalescing, bounded `rayon` parallel BGZF inflation, `CG:B,I` long-CIGAR decoding, and signed `int64` `read_id` bounds guards.
-2. **Compact Rust arenas, 2-bit/4-bit `SeqSlab`, and ARM64 NEON kernels (`store.rs`, `neon.rs`, `consensus.rs`):** Stores passing leads in `#[repr(C)]` `CompactLead` (`48` B) and `ReadMeta` (`32` B) arenas with CSR per-`svtype` bin indexes, packs insertion sequences into 16 MiB chunked 2-bit ACGT / 4-bit NT16 slabs, drops consumed slabs immediately after each SV type finishes, and runs explicit `core::arch::aarch64` NEON intrinsics for CIGAR walking, 4-bit sequence decoding, and insertion consensus outside the GIL.
-3. **Sparse interval coverage and streaming reference masking (`coverage.rs`):** Replaces dense `1 bp` `uint16` per-contig arrays (`~364 MiB` on mouse `chr1`, `~475 MiB` on human `chr1`) with sorted `int32` interval arrays (`~8` bytes per passing read), exact `raw & 0xFFFF` wraparound with automatic `100 kb` tiled fallback above `65,535x` depth, `f64::round_ties_even()` SNF block rounding, and GIL-free `.fai`-guided uppercase-`'N'` FASTA scanning.
-4. **0-ULP `U256` statistics and GIL-free `O(M)` cluster merge (`cluster_merge.rs`):** Matches CPython `statistics._float_sqrt_of_frac` to `0` ULP using exact integer arithmetic, runs two-stack `O(M)` cluster merging inside Rust, and synchronizes in-place `merge_inner` `INS` length updates back to `RustLeadStore` for exact `DUP` genotyping parity.
-5. **Zero-`fork()` LPT thread pool and streaming SNF spill (`parallel.py`, `cli.py`):** Dispatches indexed BAM contigs longest-processing-time first on `ThreadPoolExecutor` (zero `os.fork()` calls), spills SNF candidates per task in bounded batches to temporary files, and assembles one `100 kb` SNF block at a time after freeing lead arenas. Any worker error closes and removes partial `.vcf`, `.vcf.gz`, `.tbi`, `.snf`, and temp spill files and exits with status `1`.
-6. **Bidirectional SNF `S2_rc4` wire bridge (`snf.py`, `vcf.py`):** Preserves VCF `##source=Sniffles2_2.8.1`, `Sniffles2.` IDs, and contig-start `END >= POS`, writes SNF `config.build = "2.8.1"` (preventing false `reqc = True`) plus informational `"producer"` metadata, canonicalizes protocol-4 `STACK_GLOBAL` opcodes for the closed 7-class SNF contract to `sniffles.*`, and reads both `sniffles.*` and `lagottosv.*` blocks via a restricted `_SNFCompatUnpickler`.
+| Dataset | Upstream 2.8.1 wall time | This build wall time | Upstream peak memory | This build peak memory |
+| --- | ---: | ---: | ---: | ---: |
+| HG002, chr21:30M to 46.7M, 337 variants | 4.96 s | 2.10 s | 3,215.5 MiB | 55.5 MiB |
+| HG002, chr1:10M to 20M, 70 variants | 3.65 s | 1.46 s | 3,010.5 MiB | 48.8 MiB |
 
-## Scientific equivalence and qualification scope
+Upstream took 2.37 to 2.50 times as long and used 57.9 to 61.7 times as much peak physical memory on these two regions. These are regional measurements, not whole-genome speedups. [Benchmark methods and the Linux comparison](docs/benchmarks.md) give the input scope, commands, memory definitions and output checks.
 
-LagottoSV targets exact scientific equivalence with Sniffles2 `v2.8.1` and frozen `LagottoSV 0.1.0rc3` under default settings (plus opt-in `--bridge-decoy-splits` parity). Prior `B7-final` and `0.1.0rc1` through `0.1.0rc3` audits verified exact `0`-diff VCF and SNF parity across regional, extreme-depth (`~10,000x`), whole-genome HiFi (`27,569` SVs), and 61-contig CLR (`53,050` SVs) datasets. Direct independent qualification benchmarks, memory receipts, and SHA-256 digests of the frozen `0.2.0rc1` wheel and sdist are published post-build in `RELEASE_QUALIFICATION.md` and `SNF_COMPATIBILITY_REPORT.md` alongside `dist/lagottosv-0.2.0rc1*` ([QUALIFICATION_POLICY.md](QUALIFICATION_POLICY.md)).
+## Upstream, license and output checks
 
-## Limitations and unsupported configurations
+kd-sniffles2 is an independent derivative of [Sniffles2 2.8.1](https://github.com/fritzsedlazeck/Sniffles/tree/684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3), distributed under the [MIT License](LICENSE). It is not endorsed by or affiliated with the upstream authors. [Third-party notices](THIRD_PARTY_NOTICES.md) and [author credits](AUTHORS.md) retain the original attribution.
 
-See [LIMITATIONS.md](LIMITATIONS.md) and [ABI_CONTRACT.md](ABI_CONTRACT.md) for full details covering macOS `arm64` platform scope, untested hardware/OS/Python combinations (`M1` through `M4`, `macOS 11` to `15`, `Python 3.11` to `3.13`, Linux, x86-64), storage-tier I/O ceilings, per-contig worker granularity, the `INT32_MAX` (`2.147 Gb`) contig fallback, CRAM reference caching, legacy SNF pickle trust boundaries, and exact `Sniffles2 v2.8.1` parity scope.
+On the two HG002 regions above, the compared VCF records matched upstream after normalizing the variant ID prefix. The check compared every record column in order and excluded headers. It ran on the first measured trial of each workload. This does not establish identical results for every input or option.
 
-## Citation and licensing
+The [Linux CI check](tests/ci_linux_parity.py) compares synthetic single-sample VCF output, the Python fallback, and all four combinations of upstream and derivative SNF candidate files. It ignores date and command headers, sorts read names within `RNAMES`, and compares record multisets. SNF files retain the upstream `S2_rc4` format and upstream class names for interchange.
 
-LagottoSV is released under the [MIT License](LICENSE), preserving the original Sniffles2 copyright notices (`2021- Moritz Smolka`, `2023- Hermann Romanek`) alongside `2026 LagottoSV Contributors`. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [AUTHORS.md](AUTHORS.md), and [CITATION.cff](CITATION.cff).
+## Build and platform details
 
-If you use LagottoSV in published scientific work, cite LagottoSV (`0.2.0rc1`) and the upstream Sniffles2 publications:
+The macOS wheel targets macOS 11 or later and Apple Silicon. It was tested on an M5 Pro; older Apple Silicon hardware and older macOS releases were not directly tested. Linux wheels require glibc 2.34 or later and were checked on Ubuntu 24.04 for x86-64 and ARM64. The Linux CI tests Python 3.11, 3.12 and 3.13. Linux ARM64 throughput has not been benchmarked.
 
-- Smolka, M., Paulin, L. F., Grochowski, C. M., et al. Detection of mosaic and population-level structural variants with Sniffles2. *Nature Biotechnology* **42**, 1571-1580 (2024). `https://doi.org/10.1038/s41587-023-02024-y`
-- Sedlazeck, F. J., Rescheneder, P., Smolka, M., et al. Accurate detection of complex structural variations using single-molecule sequencing. *Nature Methods* **15**, 461-468 (2018). `https://doi.org/10.1038/s41592-018-0001-7`
+Indexed BAM input uses the Rust backend. CRAM and some other modes use the Python and pysam paths. `--memory-budget` guides scheduling and is not a hard operating-system memory limit.
 
-LagottoSV is an independent derivative and is not endorsed by or affiliated with the Sniffles2 authors.
+For a source build, use [BUILD.md](BUILD.md). Further details are in [PACKAGING.md](PACKAGING.md), [ABI_CONTRACT.md](ABI_CONTRACT.md) and [LIMITATIONS.md](LIMITATIONS.md). Some historical build notes describe the original macOS qualification; the platform scope above includes the later Linux CI.
+
+## Cite upstream Sniffles2
+
+Please cite the upstream work when using this build:
+
+- Smolka, M., Paulin, L. F., Grochowski, C. M., et al. Detection of mosaic and population-level structural variants with Sniffles2. *Nature Biotechnology* **42**, 1571-1580 (2024). [doi:10.1038/s41587-023-02024-y](https://doi.org/10.1038/s41587-023-02024-y)
+- Sedlazeck, F. J., Rescheneder, P., Smolka, M., et al. Accurate detection of complex structural variations using single-molecule sequencing. *Nature Methods* **15**, 461-468 (2018). [doi:10.1038/s41592-018-0001-7](https://doi.org/10.1038/s41592-018-0001-7)
+
+Part of [Kairyu Compute](https://github.com/kairyu-compute).
