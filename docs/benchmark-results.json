@@ -1,4 +1,5 @@
 {
+  "project": "kd-sniffles2",
   "upstream": {
     "name": "Sniffles2",
     "version": "2.8.1",

@@ -1,14 +1,14 @@
-# Sniffles2 (kd-sniffles2)
+# kd-sniffles2
 
-Sniffles2 finds structural variants, such as large insertions and deletions, in long-read DNA alignments.
+kd-sniffles2 finds structural variants, such as large insertions and deletions, in long-read DNA alignments. It is an independent derivative of Sniffles2 2.8.1.
 
 ## Download
 
-Build **0.2.0rc1** derives from upstream **Sniffles2 2.8.1**. Each archive contains a Python wheel and its license notices. Python 3.11 or later is required.
+Download **kd-sniffles2 0.2.0rc1**, based on upstream **Sniffles2 2.8.1**. Each archive contains a Python wheel and its license notices. Python 3.11 or later is required.
 
-- **macOS arm64:** [Download for Apple Silicon](https://github.com/kairyu-compute/kd-sniffles2/releases/download/v0.2.0rc1/sniffles2-2.8.1-macos-arm64.tar.gz)
-- **Linux x86-64:** [Download for Intel and AMD](https://github.com/kairyu-compute/kd-sniffles2/releases/download/v0.2.0rc1/sniffles2-2.8.1-linux-x86_64.tar.gz)
-- **Linux arm64:** [Download for ARM64](https://github.com/kairyu-compute/kd-sniffles2/releases/download/v0.2.0rc1/sniffles2-2.8.1-linux-arm64.tar.gz)
+- **macOS arm64:** [Download for Apple Silicon](https://github.com/kairyu-compute/kd-sniffles2/releases/download/v0.2.0rc1/kd-sniffles2-0.2.0rc1-macos-arm64.tar.gz)
+- **Linux x86-64:** [Download for Intel and AMD](https://github.com/kairyu-compute/kd-sniffles2/releases/download/v0.2.0rc1/kd-sniffles2-0.2.0rc1-linux-x86_64.tar.gz)
+- **Linux arm64:** [Download for ARM64](https://github.com/kairyu-compute/kd-sniffles2/releases/download/v0.2.0rc1/kd-sniffles2-0.2.0rc1-linux-arm64.tar.gz)
 
 See the [release page](https://github.com/kairyu-compute/kd-sniffles2/releases/tag/v0.2.0rc1) for checksums and the checks performed on each platform. This build is a prerelease.
 
@@ -23,13 +23,13 @@ case "$(uname -s):$(uname -m)" in
   Linux:aarch64|Linux:arm64) platform=linux-arm64 ;;
   *) echo "No prebuilt wheel for this platform" >&2; exit 1 ;;
 esac
-archive="sniffles2-2.8.1-${platform}.tar.gz"
+archive="kd-sniffles2-0.2.0rc1-${platform}.tar.gz"
 curl --fail --location --output "$archive" \
   "https://github.com/kairyu-compute/kd-sniffles2/releases/download/v0.2.0rc1/$archive"
 tar -xzf "$archive"
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install "./sniffles2-2.8.1-${platform}/"*.whl
+python -m pip install "./kd-sniffles2-0.2.0rc1-${platform}/"*.whl
 lagottosv --version
 ```
 
@@ -69,7 +69,7 @@ Upstream took 2.37 to 2.50 times as long and used 57.9 to 61.7 times as much pea
 
 ## Upstream, license and output checks
 
-This is an independent derivative of [Sniffles2 2.8.1](https://github.com/fritzsedlazeck/Sniffles/tree/684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3), distributed under the [MIT License](LICENSE). It is not endorsed by or affiliated with the upstream authors. [Third-party notices](THIRD_PARTY_NOTICES.md) and [author credits](AUTHORS.md) retain the original attribution.
+kd-sniffles2 is an independent derivative of [Sniffles2 2.8.1](https://github.com/fritzsedlazeck/Sniffles/tree/684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3), distributed under the [MIT License](LICENSE). It is not endorsed by or affiliated with the upstream authors. [Third-party notices](THIRD_PARTY_NOTICES.md) and [author credits](AUTHORS.md) retain the original attribution.
 
 On the two HG002 regions above, the compared VCF records matched upstream after normalizing the variant ID prefix. The check compared every record column in order and excluded headers. It ran on the first measured trial of each workload. This does not establish identical results for every input or option.
 

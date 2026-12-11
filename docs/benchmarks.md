@@ -1,6 +1,6 @@
-# Sniffles2 2.8.1 comparisons on two HG002 regions
+# kd-sniffles2 compared with upstream on two HG002 regions
 
-Build 0.2.0rc1 was compared with upstream Sniffles2 2.8.1 at commit `684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3`. The inputs are public GIAB HG002 Sequel II 15 kb and 20 kb PacBio HiFi alignments against GRCh38, with haplotype tags.
+kd-sniffles2 0.2.0rc1 was compared with upstream Sniffles2 2.8.1 at commit `684c7cb2f2f1d0a6dfe794617c661b1b7018c8c3`. The inputs are public GIAB HG002 Sequel II 15 kb and 20 kb PacBio HiFi alignments against GRCh38, with haplotype tags.
 
 ## The inputs contain real reads from two chromosome regions
 
